@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Study Diary</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%236366f1%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M2 3h6a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H2z%22></path><path d=%22M22 3h-6a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h6z%22></path></svg>">
+  <script>
+    // Prevent libraries from trying to overwrite window.fetch
+    (function() {
+      const originalFetch = window.fetch;
+      Object.defineProperty(window, 'fetch', {
+        get: function() { return originalFetch; },
+        set: function() { console.warn('Something tried to overwrite window.fetch. This was prevented.'); },
+        configurable: true
+      });
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+            bengali: ['Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Kalpurush';
+      src: url('https://cdn.jsdelivr.net/gh/maateen/kalpurush/kalpurush.woff') format('woff'),
+           url('https://cdn.jsdelivr.net/gh/maateen/kalpurush/kalpurush.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'SolaimanLipi';
+      src: url('https://cdn.jsdelivr.net/gh/maateen/solaiman-lipi/solaiman-lipi.woff') format('woff'),
+           url('https://cdn.jsdelivr.net/gh/maateen/solaiman-lipi/solaiman-lipi.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    body, input, textarea, select, button { 
+      background-color: #0f172a; 
+      color: #f8fafc;
+      font-family: 'Inter', 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn { animation: fadeIn 0.4s ease-out forwards; }
+  </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

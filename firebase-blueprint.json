@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user information and cumulative stats.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "number" },
+        "totalStudyTime": { "type": "number" },
+        "streak": { "type": "number" },
+        "dailyGoal": { "type": "number" },
+        "lastChallengeAlertDate": { "type": "string" },
+        "lastBJSAlertDate": { "type": "string" },
+        "lastGoalAlertTime": { "type": "number" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["name", "email", "createdAt", "totalStudyTime", "streak", "dailyGoal"]
+    },
+    "StudySession": {
+      "title": "Study Session",
+      "description": "A single study session recorded by a user.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "duration": { "type": "number" },
+        "date": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "studyType": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["category", "subject", "topic", "duration", "date", "startTime", "endTime", "studyType"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["success", "info", "warning", "error"] },
+        "link": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["userId", "title", "message", "type", "createdAt"]
+    },
+    "Challenge": {
+      "title": "Challenge",
+      "description": "A study challenge for a user.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "targetMinutes": { "type": "number" },
+        "progress": { "type": "number" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed", "failed"] },
+        "createdAt": { "type": "object" }
+      },
+      "required": ["name", "targetMinutes", "progress", "startDate", "endDate", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "User study sessions."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications."
+    },
+    "/users/{userId}/challenges/{challengeId}": {
+      "schema": "Challenge",
+      "description": "User challenges."
+    },
+    "/users/{userId}/progress/bjs": {
+      "schema": { "type": "object" },
+      "description": "BJS syllabus progress."
+    }
+  }
+}
